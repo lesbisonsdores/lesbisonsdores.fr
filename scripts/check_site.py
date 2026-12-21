@@ -51,7 +51,7 @@ def check(folder):
             if parts.scheme or parts.netloc or not parts.path:
                 continue
             path = unquote(parts.path)
-            # Project Pages serves this site under /lesbisonsdores-fr/.
+            # Project Pages serves this site under /lesbisonsdores.fr/.
             if path.startswith("/"):
                 raise ValueError(f"{page.relative_to(root)}: use a relative URL for {path}")
             target = (page.parent / path).resolve()
