@@ -1,0 +1,39 @@
+@font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces/400.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('assets/fonts/fraunces/700.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'DMSans';src:url('assets/fonts/dm-sans/400.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'DMSans';src:url('assets/fonts/dm-sans/700.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Lora';src:url('assets/fonts/lora/400.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Lora';src:url('assets/fonts/lora/700.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Lato';src:url('assets/fonts/lato/400.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Lato';src:url('assets/fonts/lato/700.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'CormorantGaramond';src:url('assets/fonts/cormorant-garamond/400.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'CormorantGaramond';src:url('assets/fonts/cormorant-garamond/700.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Jost';src:url('assets/fonts/jost/400.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Jost';src:url('assets/fonts/jost/700.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Manrope';src:url('assets/fonts/manrope/400.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Manrope';src:url('assets/fonts/manrope/700.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Poppins';src:url('assets/fonts/poppins/400.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Poppins';src:url('assets/fonts/poppins/700.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
+html[data-type="fraunces"]{--serif:'Fraunces',Georgia,serif;--sans:'DMSans',Arial,sans-serif}
+html[data-type="lora"]{--serif:'Lora',Georgia,serif;--sans:'Lato',Arial,sans-serif}
+html[data-type="manrope"]{--serif:'Manrope',Arial,sans-serif;--sans:'Manrope',Arial,sans-serif}
+html[data-type="poppins"]{--serif:'Poppins',Arial,sans-serif;--sans:'Poppins',Arial,sans-serif}
+html[data-type="cormorant"]{--serif:'CormorantGaramond',Georgia,serif;--sans:'Jost',Arial,sans-serif}
+html[data-type="manrope"] h1,html[data-type="manrope"] h2,html[data-type="manrope"] h3{font-weight:700;letter-spacing:-.04em}
+html[data-type="poppins"] h1,html[data-type="poppins"] h2,html[data-type="poppins"] h3{font-weight:400;letter-spacing:-.045em}
+html[data-type="cormorant"] h1,html[data-type="cormorant"] h2{font-weight:700;font-size:clamp(2.4rem,4.1vw,3.8rem)}
+html[data-type="cormorant"] h2{font-size:clamp(2.15rem,3.5vw,3.2rem)}
+html[data-type="cormorant"] h3{font-weight:700}
+html[data-type="fraunces"] h1,html[data-type="fraunces"] h2{text-wrap:balance}
+.preview-shell .header{position:relative}
+.preview-shell{scroll-padding-top:82px}
+.font-toolbar{position:sticky;top:0;z-index:40;background:#fffefa;border-bottom:1px solid #e4d7b7;box-shadow:0 3px 14px #51433213;font:15px/1.35 Arial,sans-serif;color:#514332}
+.font-toolbar-inner{max-width:1440px;margin:auto;padding:12px 4.5%;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.font-toolbar label{font-weight:700;white-space:nowrap}
+.font-toolbar select{max-width:100%;background:#fffaf0;color:#514332;border:1px solid #c8b78a;border-radius:10px;padding:10px 12px;font:inherit;min-height:44px}
+.font-toolbar .font-guide{color:#665b45;font-size:14px;flex:1}
+.font-toolbar .return-site{margin-left:auto;font-size:14px;text-decoration:underline;font-weight:600;white-space:nowrap}
+.font-toolbar select:focus-visible,.font-toolbar a:focus-visible{outline:2px solid #d5a333;outline-offset:3px}
+@media(max-width:720px){.font-toolbar-inner{padding:9px 5%;gap:8px}.font-toolbar select{flex:1 1 160px;min-width:0}.font-toolbar .font-guide{flex:1 1 100%;order:3}.font-toolbar .return-site{margin-left:0}.preview-shell{scroll-padding-top:142px}.preview-shell .hero h1{font-size:clamp(2rem,6.6vw,2.8rem)}}
+
+html[data-type="current"]{--serif:Georgia,'Times New Roman',serif;--sans:'Trebuchet MS',Arial,sans-serif}
