@@ -467,7 +467,7 @@ html:has(#registration[open]){overflow:hidden}
 .registration-close:hover{background:#fcedbb}
 .registration-close svg{width:24px;height:24px}
 .registration-loading{grid-area:2/1;place-self:center;z-index:1;pointer-events:none;color:var(--green)}
-#registration iframe{grid-area:2/1;display:block;width:100%;height:100%;min-height:0;border:0}
+#registration iframe{grid-area:2/1;display:block;width:100%;height:100%;min-height:0;padding-top:2rem;border:0}
 @media(prefers-reduced-motion:no-preference){
  #registration[open]{animation:registration-in .18s ease-out}
  @keyframes registration-in{from{opacity:0;transform:translateY(8px)}}
