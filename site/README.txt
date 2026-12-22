@@ -13,9 +13,7 @@ Le JavaScript est inclus dans les balises <script> des fichiers HTML, comme
 dans le site original. Il gère notamment le menu mobile et la navigation.
 Le site est statique : aucune installation, aucun serveur d'application, aucun
 framework ni base de données ne sont nécessaires. Les polices sont locales.
-Les fichiers du site sont identiques à la version publiée 21. Les métadonnées
-de déploiement propres à ChatGPT et les fichiers internes Git ne sont pas inclus :
-ils ne sont pas nécessaires pour héberger le site de façon indépendante.
+Le formulaire de pré-inscription Meeko a été intégré après l’export de la version 21.
 
 2. CONSULTER LE SITE SUR SON ORDINATEUR
 Décompresser l'archive dans un dossier, puis ouvrir index.html dans un navigateur.
@@ -34,8 +32,12 @@ Configurer ensuite le nom de domaine et HTTPS auprès de l'hébergeur.
 Vérifier après mise en ligne les affichages sur ordinateur et téléphone.
 
 4. FONCTIONNEMENT DES LIENS
-Les pré-inscriptions ouvrent un e-mail vers contact@lesbisonsdores.fr :
-il ne s'agit pas d'un formulaire avec collecte de données ni d'un envoi automatique.
+Les liens « Pré-inscription » et « Pré-inscrire mon enfant » ouvrent une fenêtre
+qui charge le formulaire de Meeko à la première ouverture. La croix ferme la
+fenêtre sans recharger le formulaire. Le lien dans la barre du haut permet aussi
+d’ouvrir Meeko dans un nouvel onglet. Sans JavaScript, les liens mènent à Meeko
+directement. Le bouton « Demander une pré-inscription » permet de contacter la
+crèche par e-mail.
 Les liens mailto: et tel: utilisent les applications de messagerie/téléphone
 du visiteur. Le lien d'itinéraire ouvre Google Maps hors du site.
 Les réseaux sociaux restent indiqués comme bientôt disponibles.

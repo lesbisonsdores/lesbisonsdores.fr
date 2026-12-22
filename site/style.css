@@ -418,3 +418,64 @@ footer{background:#f5efdf;color:#615542;border-top-color:#eee3c8}
 /* A more conventional serif for timeline titles only. */
 @font-face{font-family:'LoraTimeline';src:url('assets/fonts/lora/400.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 .timeline h3{font-family:'LoraTimeline',Georgia,serif;font-weight:400;font-size:1.42rem;line-height:1.36;letter-spacing:-.01em}
+
+/* La barre de fermeture reste visible pendant le défilement du formulaire Meeko. */
+html:has(#registration[open]){overflow:hidden}
+#registration:not([open]){display:none}
+#registration[open]{
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ grid-template-rows:auto minmax(0,1fr);
+ width:94vw;
+ height:94vh;
+ height:94dvh;
+ max-width:none;
+ max-height:none;
+ margin:auto;
+ padding:0;
+ overflow:hidden;
+ border:0;
+ border-radius:20px;
+ background:#fff;
+ color:var(--deep);
+ box-shadow:0 20px 70px #2b211b40;
+}
+#registration::backdrop{background:rgb(42 35 25 / 64%)}
+.registration-bar{
+ display:flex;
+ align-items:center;
+ gap:16px;
+ padding:10px 20px;
+ background:var(--paper);
+ border-bottom:1px solid var(--line);
+}
+.registration-bar img{width:48px;mix-blend-mode:multiply}
+.registration-bar h2{font-size:clamp(1.25rem,2.1vw,1.65rem)}
+.registration-bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.registration-external,.registration-close{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ flex-shrink:0;
+ min-width:44px;
+ min-height:44px;
+ border-radius:50%;
+}
+.registration-external{gap:8px;margin-left:auto;font-size:.9rem;font-weight:600;color:#526339;border-radius:8px}
+.registration-external:hover{text-decoration:underline}
+.registration-close{padding:0;border:0;background:var(--cream);color:var(--deep);cursor:pointer}
+.registration-close:hover{background:#fcedbb}
+.registration-close svg{width:24px;height:24px}
+.registration-loading{grid-area:2/1;place-self:center;z-index:1;pointer-events:none;color:var(--green)}
+#registration iframe{grid-area:2/1;display:block;width:100%;height:100%;min-height:0;border:0}
+@media(prefers-reduced-motion:no-preference){
+ #registration[open]{animation:registration-in .18s ease-out}
+ @keyframes registration-in{from{opacity:0;transform:translateY(8px)}}
+}
+@media(max-width:680px), (max-height:500px){
+ #registration[open]{width:100%;height:100vh;height:100dvh;border-radius:0}
+ .registration-bar{gap:8px;padding:8px 12px}
+ .registration-bar img{width:36px}
+ .registration-external span{display:none}
+}
+@media(max-width:360px){.registration-bar img{display:none}}

@@ -22,7 +22,7 @@
    <a href="#histoire">Notre histoire</a>
    <a href="#valeurs">Nos valeurs</a>
    <a href="#contact">Contact</a>
-   <a href="#preinscription" class="nav-cta">Pré-inscription</a>
+   <a class="nav-cta" href="https://les-bisons-dores.meeko.site/iframe/registration/one" aria-haspopup="dialog" aria-controls="registration">Pré-inscription</a>
   </nav>
  </div>
 </header>
@@ -37,7 +37,10 @@
    </div>
    <h1>Un espace pensé pour les tout-petits</h1>
    <p class="lead">Un lieu où les petits pas deviennent de grandes découvertes, où l’on prend le temps de grandir, de jouer et de s’émerveiller.</p>
-   <div class="hero-actions"><a class="button secondary" href="#creche">Découvrir la crèche</a><a class="button" href="#preinscription">Pré-inscrire mon enfant</a></div>
+   <div class="hero-actions">
+    <a class="button secondary" href="#creche">Découvrir la crèche</a>
+    <a class="button" href="https://les-bisons-dores.meeko.site/iframe/registration/one" aria-haspopup="dialog" aria-controls="registration">Pré-inscrire mon enfant</a>
+   </div>
    </div>
    <figure class="hero-picture"><img src="assets/garden.webp" alt="Bottes d’enfant et arrosoir dans un jardin fleuri baigné de soleil" width="1536" height="1024" fetchpriority="high"></figure>
   </div>
@@ -187,12 +190,55 @@
   <div class="footer-bottom"><span>© Les Bisons Dorés – 2026</span></div>
  </div>
 </footer>
+<dialog id="registration" aria-labelledby="registration-title">
+ <form method="dialog" class="registration-bar">
+  <img src="assets/logo-officiel.webp" alt="" width="2047" height="1866">
+  <h2 id="registration-title">Pré-inscription</h2>
+  <a class="registration-external" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le formulaire dans un nouvel onglet" title="Ouvrir le formulaire dans un nouvel onglet">
+   <span>Ouvrir dans un nouvel onglet</span>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L10 14m0-9H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg>
+  </a>
+  <button type="submit" class="registration-close" aria-label="Fermer le formulaire" autofocus>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
+ </form>
+ <p class="registration-loading" role="status" hidden>Chargement du formulaire…</p>
+ <iframe title="Formulaire de pré-inscription Meeko – Les Bisons Dorés" height="2500" referrerpolicy="no-referrer"></iframe>
+</dialog>
 <script>
 const toggle=document.querySelector('.menu-toggle'), nav=document.querySelector('nav');
 function closeMenu(){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Ouvrir le menu');nav.classList.remove('open')}
 toggle.addEventListener('click',()=>{let open=toggle.getAttribute('aria-expanded')==='true';if(open)closeMenu();else{toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-label','Fermer le menu');nav.classList.add('open')}});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+
+const registration = document.getElementById('registration');
+if (typeof registration.showModal === 'function') {
+ const frame = registration.querySelector('iframe');
+ const external = registration.querySelector('.registration-external');
+ document.querySelectorAll('a[aria-controls="registration"]').forEach(link => {
+  link.addEventListener('click', event => {
+   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+   event.preventDefault();
+   // The mobile menu has already closed. Return focus to its visible toggle.
+   const opener = link.getClientRects().length ? link : toggle;
+   opener.focus({preventScroll: true});
+   registration.showModal();
+   // Contact Meeko only on first open. Keep the form intact after an accidental close.
+   if (!frame.hasAttribute('src')) {
+    external.href = link.href;
+    const loading = registration.querySelector('.registration-loading');
+    loading.hidden = false;
+    frame.addEventListener('load', () => { loading.hidden = true; }, {once: true});
+    frame.src = link.href;
+   }
+  });
+ });
+ registration.addEventListener('click', event => {
+  if (event.target === registration) registration.close();
+ });
+}
+
 if('IntersectionObserver' in window){
  const links=[...nav.querySelectorAll('a[href^="#"]')];
  const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){for(const link of links){const selected=link.getAttribute('href')==='#'+entry.target.id;link.classList.toggle('active',selected);if(selected)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')}}}},{rootMargin:'-18% 0px -58% 0px'});
