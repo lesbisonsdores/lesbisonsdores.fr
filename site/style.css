@@ -423,6 +423,7 @@ footer{background:#f5efdf;color:#615542;border-top-color:#eee3c8}
 html:has(#registration[open]){overflow:hidden}
 #registration:not([open]){display:none}
 #registration[open]{
+ --registration-padding-y:10px;
  display:grid;
  grid-template-columns:minmax(0,1fr);
  grid-template-rows:auto minmax(0,1fr);
@@ -445,7 +446,7 @@ html:has(#registration[open]){overflow:hidden}
  display:flex;
  align-items:center;
  gap:16px;
- padding:10px 20px;
+ padding:var(--registration-padding-y) 20px;
  background:var(--paper);
  border-bottom:1px solid var(--line);
 }
@@ -467,14 +468,14 @@ html:has(#registration[open]){overflow:hidden}
 .registration-close:hover{background:#fcedbb}
 .registration-close svg{width:24px;height:24px}
 .registration-loading{grid-area:2/1;place-self:center;z-index:1;pointer-events:none;color:var(--green)}
-#registration iframe{grid-area:2/1;display:block;width:100%;height:100%;min-height:0;padding-top:2rem;border:0}
+#registration iframe{grid-area:2/1;display:block;width:100%;height:100%;min-height:0;padding-top:var(--registration-padding-y);border:0}
 @media(prefers-reduced-motion:no-preference){
  #registration[open]{animation:registration-in .18s ease-out}
  @keyframes registration-in{from{opacity:0;transform:translateY(8px)}}
 }
 @media(max-width:680px), (max-height:500px){
- #registration[open]{width:100%;height:100vh;height:100dvh;border-radius:0}
- .registration-bar{gap:8px;padding:8px 12px}
+ #registration[open]{--registration-padding-y:8px;width:100%;height:100vh;height:100dvh;border-radius:0}
+ .registration-bar{gap:8px;padding-inline:12px}
  .registration-bar img{width:36px}
  .registration-external span{display:none}
 }
