@@ -1,4 +1,4 @@
 User-agent: *
-Allow: /
+Disallow: /simul
 
 Sitemap: https://lesbisonsdores.fr/sitemap.xml
