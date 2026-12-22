@@ -32,12 +32,11 @@ Configurer ensuite le nom de domaine et HTTPS auprès de l'hébergeur.
 Vérifier après mise en ligne les affichages sur ordinateur et téléphone.
 
 4. FONCTIONNEMENT DES LIENS
-Les liens « Pré-inscription » et « Pré-inscrire mon enfant » ouvrent une fenêtre
-qui charge le formulaire de Meeko à la première ouverture. La croix ferme la
-fenêtre sans recharger le formulaire. Le lien dans la barre du haut permet aussi
-d’ouvrir Meeko dans un nouvel onglet. Sans JavaScript, les liens mènent à Meeko
-directement. Le bouton « Demander une pré-inscription » permet de contacter la
-crèche par e-mail.
+Les liens « Pré-inscription », « Pré-inscrire mon enfant » et « Demander une
+pré-inscription » ouvrent la même fenêtre. Le formulaire Meeko se charge à la
+première ouverture. La croix ferme la fenêtre sans recharger le formulaire.
+Le lien dans la barre du haut permet aussi d’ouvrir Meeko dans un nouvel onglet.
+Sans JavaScript, les trois liens mènent directement à Meeko.
 Les liens mailto: et tel: utilisent les applications de messagerie/téléphone
 du visiteur. Le lien d'itinéraire ouvre Google Maps hors du site.
 Les réseaux sociaux restent indiqués comme bientôt disponibles.
