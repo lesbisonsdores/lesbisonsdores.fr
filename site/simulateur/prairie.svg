@@ -1,4 +1,15 @@
 <svg viewBox="0 0 262 205" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <style>
+  .night{display:none}
+  @media (prefers-color-scheme:dark){
+   .day{display:none}
+   .night{display:inline}
+   .ridge{fill:#587158}
+   .hill{fill:#465f49}
+   .grass{fill:#374e40}
+   .foreground{fill:#2c4137}
+  }
+ </style>
  <defs>
   <g id="flower">
    <path d="M0 0Q-3 15 3 31M2 25Q2 13 12 13Q11 20 2 25M0 19Q-10 18-11 10Q-3 11 0 19" fill="#809359" stroke="#809359" stroke-width="1.5" stroke-linecap="round"/>
@@ -10,15 +21,21 @@
    <path d="M-1-12Q-25-24-19-39Q-2-32-1-12M-1-22Q7-44 20-40Q20-28-1-22M0-37Q-18-51-10-60Q0-54 0-37M4-49Q6-67 22-65Q20-51 4-49M7-61Q2-78 13-84Q20-74 7-61"/>
   </g>
  </defs>
- <circle cx="185" cy="36" r="29" fill="#f7d88a"/>
- <g fill="none" stroke="#7d905b" stroke-width="1.6" stroke-linecap="round">
-  <path d="M77 42q6-1 10 5 1-7 9-9M112 23q5 0 8 4 2-6 7-6"/>
+ <g class="day">
+  <circle cx="185" cy="36" r="29" fill="#f7d88a"/>
+  <path fill="none" stroke="#7d905b" stroke-width="1.6" stroke-linecap="round" d="M77 42q6-1 10 5 1-7 9-9M112 23q5 0 8 4 2-6 7-6"/>
  </g>
- <path d="M10 205C66 176 115 147 190 135Q239 127 262 86V205Z" fill="#dbe5b9"/>
- <path d="M9 205Q65 167 133 169T262 129V205Z" fill="#c6d79a"/>
+ <g class="night" fill="#ffe5aa">
+  <path d="M193 9A29 29 0 1 0 213 42A24 24 0 0 1 193 9Z"/>
+  <path d="M84 33q1 7 6 8-5 1-6 8-1-7-6-8 5-1 6-8M120 15q1 5 5 6-4 1-5 6-1-5-5-6 4-1 5-6"/>
+  <circle cx="213" cy="21" r="2.5"/>
+  <circle cx="141" cy="39" r="2"/>
+ </g>
+ <path class="ridge" d="M10 205C66 176 115 147 190 135Q239 127 262 86V205Z" fill="#dbe5b9"/>
+ <path class="hill" d="M9 205Q65 167 133 169T262 129V205Z" fill="#c6d79a"/>
  <use href="#plant" transform="translate(250 174)rotate(-9)scale(1.13)" color="#a6bb79"/>
  <use href="#plant" transform="translate(242 178)rotate(10)scale(.78)" color="#879e61"/>
- <path d="M2 205Q69 174 145 179T262 162V205Z" fill="#b9cc8e"/>
+ <path class="grass" d="M2 205Q69 174 145 179T262 162V205Z" fill="#b9cc8e"/>
  <g fill="none" stroke="#8da667" stroke-width="2" stroke-linecap="round">
   <path d="M98 183l-3-7m8 7 3-6m42 15-3-6m8 6 3-5m-84-3-2-4m-2 5-6-4m115-2-4-7m9 6 3-6"/>
  </g>
@@ -26,5 +43,5 @@
  <use href="#flower" transform="translate(234 172)rotate(-10)scale(.57)"/>
  <use href="#flower" transform="translate(51 173)rotate(-10)scale(.62)"/>
  <use href="#flower" transform="translate(35 184)rotate(-20)scale(.44)"/>
- <path d="M129 205C176 194 228 198 262 175V205" fill="#94ac69"/>
+ <path class="foreground" d="M129 205C176 194 228 198 262 175V205" fill="#94ac69"/>
 </svg>

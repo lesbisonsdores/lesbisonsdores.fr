@@ -7,6 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <title>Simulateur de tarifs – Les Bisons Dorés à Tours</title>
 <meta name="theme-color" content="#fffdf8">
+<meta name="color-scheme" content="light dark">
+<script src="../assets/theme.js"></script>
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="../favicon-96x96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
@@ -137,6 +139,20 @@
     <div class="footer-bottom">
       <span>© Les Bisons Dorés<span id="copyright-year"></span></span>
       <a class="back-home" href="../index.html">Retour à l’accueil</a>
+      <fieldset class="theme-picker" aria-label="Thème d’affichage">
+        <label title="Suivre le thème de l’appareil">
+          <input type="radio" name="theme" value="auto" aria-label="Automatique, selon l’appareil" checked>
+          <span>Auto</span>
+        </label>
+        <label title="Thème clair">
+          <input type="radio" name="theme" value="light" aria-label="Thème clair">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span>
+        </label>
+        <label title="Thème sombre">
+          <input type="radio" name="theme" value="dark" aria-label="Thème sombre">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13.8A9 9 0 0 1 10.2 3.2a9 9 0 1 0 10.6 10.6Z"/></svg></span>
+        </label>
+      </fieldset>
     </div>
   </div>
 </footer>

@@ -4,7 +4,7 @@ Export autonome de la version 21, réalisé le 21 décembre 2026.
 1. CONTENU DE L'ARCHIVE
 index.html             Page d'accueil et toutes les sections du site.
 style.css              Mise en page, couleurs, polices et adaptation aux écrans mobiles.
-assets/                Images, logos, polices, licences et script du pied de page.
+assets/                Images, logos, polices, licences et scripts.
 favicon.*              Icône du site aux formats SVG et ICO.
 favicon-96x96.png      Icône PNG du site.
 apple-touch-icon.png   Icône pour l’écran d’accueil sur iPhone et iPad.
@@ -15,6 +15,9 @@ type-preview.css       Styles de la page de comparaison des polices.
 README.txt             Ce guide.
 
 Le JavaScript des fichiers HTML gère le menu mobile et la navigation.
+Le script assets/theme.js suit le thème de l’appareil par défaut. Le soleil et
+la lune permettent de choisir le thème clair ou sombre. Le navigateur mémorise
+ce choix si le stockage local est disponible. « Auto » efface cette préférence.
 Le script assets/copyright.js affiche l’année en cours à l’heure de Paris.
 Le site est statique : aucune installation, aucun serveur d'application, aucun
 framework ni base de données ne sont nécessaires. Les polices sont locales.

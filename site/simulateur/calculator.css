@@ -1,12 +1,32 @@
 /* The simulator has no sticky navigation. Only the mobile result stays in view. */
 html{scroll-padding-top:0}
 .fees{
+  --field-bg:#fff;
+  --field-line:#998f7a;
+  --fee-amber:#b17c14;
+  --fee-green:#829b56;
+  --fee-clay:#c17f62;
+  --meadow:#f1f5e6;
+  --estimate:#445436;
+  --estimate-shadow:#493b2110;
   background:var(--hero-background);
   padding:clamp(20px,3vw,40px) 0;
   line-height:1.5;
 }
+@media screen{
+  :root[data-theme="dark"] .fees{
+    --field-bg:var(--paper);
+    --field-line:#728679;
+    --fee-amber:var(--gold);
+    --fee-green:#9fbf79;
+    --fee-clay:var(--rose);
+    --meadow:#314839;
+    --estimate:#edf6d9;
+    --estimate-shadow:#0004;
+  }
+}
 .fees-intro .hero-logo{width:clamp(105px,11vw,146px)}
-.fees-intro>div{border-left:1px solid #e6d09b;padding-left:clamp(20px,2.4vw,34px)}
+.fees-intro>div{border-left:1px solid var(--gold-line);padding-left:clamp(20px,2.4vw,34px)}
 .fees-intro .eyebrow{margin-bottom:4px}
 .fees-intro h1+p{max-width:62ch;margin-top:8px;text-wrap:pretty}
 .fees noscript p{padding:20px;text-align:center}
@@ -54,9 +74,9 @@ html{scroll-padding-top:0}
   justify-content:center;
   width:100%;
   min-height:46px;
-  border:1px solid var(--line);
+  border:1px solid var(--field-line);
   border-radius:13px;
-  background:white;
+  background:var(--field-bg);
   color:var(--deep);
   font-size:1rem;
   transition:background .15s,border-color .15s;
@@ -65,8 +85,8 @@ html{scroll-padding-top:0}
 .choices label:hover span,.fee-money:hover,.fee-step:hover,.fee-grid button:hover{border-color:var(--green)}
 .choices input:checked+span,.fee-grid button[aria-pressed=true]{
   background:var(--cream);
-  border-color:var(--gold);
-  box-shadow:inset 0 0 0 1px var(--gold);
+  border-color:var(--fee-amber);
+  box-shadow:inset 0 0 0 1px var(--fee-amber);
   font-weight:700;
 }
 .choices input:focus-visible+span,.fee-money:focus-within{outline:3px solid var(--focus);outline-offset:4px}
@@ -78,7 +98,7 @@ html{scroll-padding-top:0}
 .fee-step button:not(:disabled):hover{background:var(--sage)}
 .fee-money{padding:0 15px;gap:6px}
 .fee-money input:focus{outline:none}
-.fees-help,.fees-privacy,.fee-tip,.fee-caution{font-size:.875rem;line-height:1.45;color:#6b5d46}
+.fees-help,.fees-privacy,.fee-tip,.fee-caution{font-size:.875rem;line-height:1.45;color:var(--muted)}
 .fees-help{margin-top:-10px;text-wrap:pretty}
 .fees-privacy{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--green)}
 
@@ -88,8 +108,8 @@ html{scroll-padding-top:0}
   isolation:isolate;
   overflow:hidden;
   padding:24px var(--inset);
-  background:linear-gradient(120deg,#f1f5e6,var(--sage));
-  color:#445436;
+  background:linear-gradient(120deg,var(--meadow),var(--sage));
+  color:var(--estimate);
   font-size:.96rem;
 }
 .fee-picture::after{
@@ -120,9 +140,9 @@ html{scroll-padding-top:0}
 .fee-graphic i{transition:flex-grow .27s ease;flex-basis:0}
 .fee-layout[data-empty] .fee-graphic{background:var(--line)}
 .fee-layout[data-empty] .fee-graphic i{visibility:hidden}
-.cmg,#bar-cmg{background:#829b56}
-.credit,#bar-credit{background:var(--rose)}
-.cost,#bar-cost{background:var(--gold)}
+.cmg,#bar-cmg{background:var(--fee-green)}
+.credit,#bar-credit{background:var(--fee-clay)}
+.cost,#bar-cost{background:var(--fee-amber)}
 .swatch{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:9px;vertical-align:1px}
 .fee-total{font-weight:700;border-top:1px solid var(--line);padding-top:13px;font-size:1.06rem}
 .fee-caution{text-align:center;margin:20px auto 26px;max-width:76ch;text-wrap:balance}
@@ -145,11 +165,12 @@ html{scroll-padding-top:0}
   .fee-grid{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:900px) and (min-height:690px){
-  .fee-picture{position:sticky;top:5px;z-index:1;box-shadow:0 6px 12px #493b2110}
+  .fee-picture{position:sticky;top:5px;z-index:1;box-shadow:0 6px 12px var(--estimate-shadow)}
   .fee-form :is(button,input){scroll-margin-top:210px}
 }
 @media(max-width:610px){
   .container{width:92%}
+  .footer-bottom>span{flex-basis:100%}
   .fees-intro{flex-direction:column;text-align:center;gap:8px;margin-bottom:18px}
   .fees-intro .hero-logo{width:88px}
   .fees-intro>div{border:0;padding:0}
